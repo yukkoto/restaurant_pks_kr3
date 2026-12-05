@@ -1,0 +1,3 @@
+externalId;customerPhone;tableNumber;description;total;status;vip;tags;version
+CSV-DEMO-002;+79000000002;2;Кофе;150;NEW;true;завтрак;
+CSV-BAD-001;+79000000001;25;Некорректный стол;-50;NEW;false;;

@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  backend:
+    image: maven:3.9.11-eclipse-temurin-21
+    depends_on:
+      db: {condition: service_healthy}
+    working_dir: /workspace
+    env_file: .env.demo
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./backend/pom.xml:/workspace/pom.xml:ro
+      - ./backend/src:/workspace/src:ro
+      - demo-maven:/root/.m2
+      - demo-target:/workspace/target
+    command: ["mvn", "-B", "-ntp", "-DskipTests", "org.springframework.boot:spring-boot-maven-plugin:3.5.5:run"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/8080'"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 90s
+volumes:
+  db-data:
+  demo-maven:
+  demo-target:

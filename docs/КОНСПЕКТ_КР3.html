@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Понятный конспект КР №3: Spring Boot, REST, JPA и безопасность на примере приложения Ресторан.">
+<title>КР №3 — понятный конспект по лекции</title><style>
+:root{--ink:#18324d;--muted:#61738a;--navy:#122b45;--accent:#096b7c;--paper:#f1f5fa;--line:#d9e3ee;--read-size:17px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:var(--read-size);line-height:1.75}
+a{color:var(--accent);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #16889c;outline-offset:4px}
+.skip{position:fixed;top:-80px;left:20px;background:#fff;padding:12px;z-index:10}.skip:focus{top:10px}
+.sidebar{width:290px;position:fixed;inset:0 auto 0 0;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:28px 16px 18px;z-index:3}
+.brand{padding:0 14px 20px}.brand small{font-size:10px;letter-spacing:2px;color:#8ed7e2}.brand strong{display:block;font-size:23px;letter-spacing:-.4px;line-height:1.3;margin:9px 0}.brand p{font-size:12px;line-height:1.6;color:#b9ccde;margin:0}
+.search{padding:0 10px 16px}.search label{display:block;font-size:11px;color:#c5d8e8;margin-bottom:5px}.search input{width:100%;background:#203f5d;border:1px solid #537089;color:#fff;border-radius:8px;padding:9px 10px;font-size:13px}.search input::placeholder{color:#b5cadd}
+.contents{overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:#56758f transparent}.contents a{display:flex;gap:11px;color:#cbd9e6;text-decoration:none;padding:8px 13px;font-size:12px;line-height:1.5;border-radius:7px;margin-bottom:3px}.contents a span{color:#8ca9c2;font:11px/1.9 monospace}.contents a:hover,.contents a.current{background:#254a68;color:#fff}.contents a.current span{color:#9ce5ed}.sidebar-foot{padding:15px 14px 0;border-top:1px solid #35526d;font-size:11px;color:#aac2d7;margin-top:15px}
+.main{margin-left:290px;padding:45px clamp(22px,5vw,90px) 70px}.main-inner{max-width:1000px;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}.breadcrumb{font-size:12px;letter-spacing:.8px;color:var(--muted)}.tools{display:flex;gap:7px}.tools button{background:#fff;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:7px 11px;font-size:12px}.tools button:hover{background:#e5eff6}.menu-toggle{display:none}
+.hero{padding:0 0 34px}.kicker{font-size:11px;font-weight:750;letter-spacing:2px;color:var(--accent)}h1{font-size:clamp(34px,4vw,52px);letter-spacing:-1.8px;line-height:1.14;margin:13px 0 20px;max-width:780px}h1 span{color:var(--accent)}.lead{font-size:18px;line-height:1.7;max-width:780px;color:#536982;margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.chip{background:#e3edf6;color:#375777;border:1px solid #d3e1ef;border-radius:50px;padding:4px 12px;font-size:11px}.how-to{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 27px;margin-bottom:24px}.how-to h2{font-size:20px;margin:0 0 12px}.how-to p{font-size:14px;margin:0 0 14px;color:#526982}.reading-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.reading-plan a{padding:15px;background:#f1f6fb;border-radius:9px;text-decoration:none;font-size:13px;line-height:1.6;color:var(--ink)}.reading-plan strong{display:block;color:var(--accent);margin-bottom:5px}.reading-plan a:hover{background:#e1eff5}
+.route{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;font-size:13px;margin:18px 0 10px}.route span{padding:10px 13px;border:1px solid #c8dde8;border-radius:8px;background:#ecf6f9}.route i{align-self:center;color:#6b899e;font-style:normal}.route-note{font-size:13px;color:var(--muted)}.glossary{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}.glossary h3{font-size:15px;margin:0 0 10px}.glossary dl{display:grid;grid-template-columns:115px 1fr;font-size:13px;gap:8px 14px;margin:0}.glossary dt{font-weight:700;color:#215a73}.glossary dd{margin:0;color:#536982}
+.chapter{background:#fff;border:1px solid var(--line);border-radius:15px;padding:34px clamp(22px,3vw,42px);margin-bottom:26px;scroll-margin-top:25px;overflow-wrap:anywhere}.chapter-number{font-size:10px;letter-spacing:2px;font-weight:750;color:var(--accent)}h2{font-size:29px;line-height:1.25;letter-spacing:-.7px;margin:10px 0 8px}h3{font-size:20px;line-height:1.5;margin:28px 0 12px;letter-spacing:-.3px}.original-title{font-size:12px;color:var(--muted);margin:0 0 23px!important}.key-idea,.restaurant-example{border-radius:9px;padding:18px 21px;margin:13px 0}.key-idea{background:#e9f5f7;border-left:3px solid #168197}.restaurant-example{background:#f0f4fa;border-left:3px solid #7d9cbb}.label{font-size:10px;letter-spacing:1.3px;font-weight:750;color:#236477}.restaurant-example .label{color:#506d8a}.key-idea p,.restaurant-example p{margin:7px 0 0;font-size:15px;line-height:1.75}.lecture-detail{margin-top:27px;padding-top:22px;border-top:1px solid #e4ebf3}.detail-heading{display:block;font-size:11px;font-weight:650;letter-spacing:.5px;color:#697d91;margin-bottom:17px}.lecture-detail p{margin:15px 0}.lecture-detail li{margin:8px 0}.lecture-detail ul,.lecture-detail ol{padding-left:24px}strong{font-weight:650}p code,li code,td code,th code{font: .88em/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf2f8;padding:2px 5px;border-radius:4px;color:#22516f}
+.code-block{background:#132c45;border:1px solid #29455e;border-radius:10px;margin:18px 0 23px;overflow:hidden;break-inside:avoid}.code-label{display:flex;align-items:center;justify-content:space-between;padding:8px 15px;background:#1d3a55;color:#acc7dd;font-size:10px;text-transform:uppercase;letter-spacing:1px}.copy-code{background:#294a65;border:1px solid #53748e;color:#edf7ff;border-radius:5px;padding:4px 9px;font-size:10px;letter-spacing:0;text-transform:none}.copy-code:hover{background:#365d7c}pre{margin:0;padding:18px 20px;overflow-x:auto;color:#e6f1fc;font:14px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}pre code{font:inherit}.keyword{color:#c4b5ff}.annotation{color:#8edede}.str{color:#f0ce96}.comment{color:#a1b4c6}
+.table-scroll{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65;min-width:430px}th{text-align:left;background:#eaf1f8;font-size:11px;color:#405f7b}th,td{padding:12px 14px;border-bottom:1px solid #e3eaf2;vertical-align:top}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f8fafd}
+.source-note{font-size:12px;line-height:1.75;color:var(--muted);padding:15px 5px}.empty{background:#fff;padding:30px;border:1px solid var(--line);border-radius:12px}.footer{padding:25px 5px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}.search-status{font-size:11px;color:#c7dce9;padding:0 10px 10px}.toast{position:fixed;bottom:25px;right:25px;background:#122b45;color:#fff;border-radius:8px;padding:10px 18px;font-size:13px;box-shadow:0 5px 20px #122b4530;z-index:6}
+@media(max-width:1100px){.sidebar{width:245px}.main{margin-left:245px;padding:32px 24px}.chapter{padding:27px}.reading-plan{grid-template-columns:1fr}.reading-plan a{padding:12px 15px}}
+@media(max-width:760px){html{scroll-padding-top:80px}.sidebar{display:none;top:60px;width:min(320px,90vw)}.sidebar.open{display:flex}.main{margin-left:0;padding:80px 16px 35px}.topbar{position:fixed;top:0;left:0;right:0;padding:11px 16px;background:#f1f5faf5;border-bottom:1px solid var(--line);z-index:4;margin:0}.menu-toggle{display:block}.breadcrumb{display:none}.tools{margin-left:auto}h1{font-size:35px}.lead{font-size:16px}.chapter{padding:24px 20px}h2{font-size:25px}.how-to{padding:22px}.route{gap:5px}.route span{padding:7px 10px}.glossary dl{grid-template-columns:1fr;gap:2px}.glossary dd{margin-bottom:9px}.original-title{font-size:11px}.chapter{scroll-margin-top:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:16mm 14mm}html{scroll-behavior:auto}body{background:#fff;color:#1c2e40;font-size:10pt;line-height:1.55}.sidebar,.topbar,.copy-code,.toast,.empty,.chips,.search-status{display:none!important}.main{margin:0;padding:0}.main-inner{max-width:none}.hero{padding:0 0 12pt}h1{font-size:28pt;letter-spacing:-.6px}.lead{font-size:11pt}h2{font-size:18pt}h3{font-size:12pt;break-after:avoid}.chapter{border:0;border-radius:0;padding:14pt 0;margin:0;break-before:page;overflow:visible}.chapter[hidden]{display:block!important}.chapter-number{font-size:8pt}.key-idea,.restaurant-example{padding:10pt 12pt;break-inside:avoid;border:1px solid #cedde6;background:#f3f7fa!important}.key-idea p,.restaurant-example p{font-size:10pt}.code-block{background:#f3f6fa!important;border-color:#cbd8e4;break-inside:avoid}.code-label{background:#e8eff6!important;color:#334f67}.code-block pre{color:#172d42;font-size:8pt;padding:10pt;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.keyword{color:#5c3690}.annotation{color:#075f72}.str{color:#865713}.comment{color:#54697e}.table-scroll{overflow:visible}table{font-size:8pt;min-width:0}th,td{padding:6pt 7pt}thead{display:table-header-group}tr{break-inside:avoid}.how-to{padding:12pt}.reading-plan{grid-template-columns:repeat(3,1fr)}.reading-plan a{font-size:9pt}.glossary dl,.route-note,.source-note,.footer{font-size:9pt}.original-title{font-size:8pt}a{color:inherit;text-decoration:none}p,li{orphans:3;widows:3}}
+</style></head>
+<body><a class="skip" href="#content">Перейти к конспекту</a>
+<aside class="sidebar" aria-label="Навигация по конспекту">
+  <div class="brand"><small>РЕСТОРАН · КР №3</small><strong>Разобраться.<br>Показать. Объяснить.</strong><p>Лекции по корпоративным системам<br>с примерами нашего проекта</p></div>
+  <div class="search"><label for="search">Найти тему или термин</label><input id="search" type="search" placeholder="Например: DTO, JWT, version" autocomplete="off"></div>
+  <div id="searchStatus" class="search-status" role="status" aria-live="polite"></div>
+  <nav class="contents" aria-label="Оглавление"><a href="#chapter-1"><span>01</span>Что мы создаём</a><a href="#chapter-2"><span>02</span>С чего начать подготовку</a><a href="#chapter-3"><span>03</span>Зачем нужен Spring Boot</a><a href="#chapter-4"><span>04</span>Кто создаёт объекты</a><a href="#chapter-5"><span>05</span>Как Java работает с таблицами</a><a href="#chapter-6"><span>06</span>Где проверяются правила</a><a href="#chapter-7"><span>07</span>Как браузер разговаривает с сервером</a><a href="#chapter-8"><span>08</span>Куда приходит запрос</a><a href="#chapter-9"><span>09</span>Что передаём через API</a><a href="#chapter-10"><span>10</span>Как сообщить об ошибке</a><a href="#chapter-11"><span>11</span>Как читать список частями</a><a href="#chapter-12"><span>12</span>Кто вы и что вам можно</a><a href="#chapter-13"><span>13</span>Зачем два токена</a><a href="#chapter-14"><span>14</span>Что требует само задание</a><a href="#chapter-15"><span>15</span>Что делает frontend</a><a href="#chapter-16"><span>16</span>Что доказывают тесты</a><a href="#chapter-17"><span>17</span>Как отвечать преподавателю</a><a href="#chapter-18"><span>18</span>Как начать показ работы</a><a href="#chapter-19"><span>19</span>Как найти нужный код</a></nav>
+  <div class="sidebar-foot">19 разделов · примеры с номерами слайдов<br>Работает без интернета</div>
+</aside>
+<main id="content" class="main"><div class="main-inner">
+  <div class="topbar"><button class="menu-toggle" type="button" aria-expanded="false" aria-label="Открыть оглавление">☰ Оглавление</button><span class="breadcrumb">КОНСПЕКТ / BACKEND И FRONTEND</span><div class="tools"><button id="fontDown" aria-label="Уменьшить основной текст">А−</button><button id="fontUp" aria-label="Увеличить основной текст">А+</button><button id="print">Печать / PDF</button></div></div>
+  <header class="hero"><span class="kicker">ОТ ЛЕКЦИИ К СВОЕМУ ПРИЛОЖЕНИЮ</span><h1>Как устроена третья<br>контрольная. <span>По шагам.</span></h1><p class="lead">Что делает каждый слой, как браузер общается с Java и зачем нужны все эти аннотации. Сначала — простое объяснение, затем — код из лекции и его связь с рестораном.</p><div class="chips"><span class="chip">Spring Boot</span><span class="chip">REST / JSON</span><span class="chip">JPA / PostgreSQL</span><span class="chip">Security / JWT</span></div></header>
+  <section class="how-to" aria-labelledby="howTitle"><h2 id="howTitle">Как читать этот конспект</h2><p>Не пытайтесь сразу запомнить все аннотации. Сначала поймите, кто за что отвечает. В каждом разделе есть краткая мысль, пример из ресторана и подробный разбор.</p><div class="reading-plan"><a href="#chapter-1"><strong>1. Понять общую картину</strong>Разделы 1, 3–9, 12–13: путь запроса и основные понятия.</a><a href="#chapter-5"><strong>2. Прочитать код</strong>Сопоставьте Entity, Controller, Service и Repository с файлами проекта.</a><a href="#chapter-17"><strong>3. Подготовить ответ</strong>Разделы 17–19: вопросы, вступление и нужные файлы.</a></div>
+  <div class="route" aria-label="Путь запроса"><span>Браузер</span><i>→</i><span>Controller</span><i>→</i><span>Service</span><i>→</i><span>Repository</span><i>→</i><span>PostgreSQL</span></div><p class="route-note">До контроллера безопасность проверяет пользователя и права. В ответ браузеру возвращается JSON.</p>
+  <div class="glossary"><h3>Семь слов, которые встретятся дальше</h3><dl><dt>Backend</dt><dd>Java-сервер: правила, безопасность и работа с базой.</dd><dt>Frontend</dt><dd>Страница в браузере: формы, таблицы и действия пользователя.</dd><dt>API</dt><dd>Договор о том, какие запросы сервер принимает и что возвращает.</dd><dt>Entity</dt><dd>Java-объект, который Hibernate связывает с таблицей.</dd><dt>DTO</dt><dd>Отдельный набор полей, передаваемый в запросе или ответе.</dd><dt>Bean</dt><dd>Объект, который создаёт и связывает с другими объектами Spring.</dd><dt>Транзакция</dt><dd>Граница фиксации связанных изменений в базе данных.</dd></dl></div></section>
+  <div class="source-note"><strong>Об источниках.</strong> Основная лекция — «Программирование корпоративных систем.pdf», слайды 230–307. Код преподавателя отмечен номером слайда; фрагменты сокращены так же, как в исходном конспекте. Пояснения «простыми словами» и примеры ресторана добавлены для обучения. Docker, Flyway, Swagger и BCrypt взяты из задания и серверного примера, а не приписаны лекции. Лекционные фрагменты могут зависеть от классов с других слайдов.</div>
+  <p id="empty" class="empty" hidden>Разделы не найдены. Попробуйте другой термин или очистите поиск.</p>
+<section id="chapter-1" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 01</div>
+      <h2>Что мы создаём</h2>
+      <p class="original-title">Что именно меняется в третьей работе</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Приложение теперь работает в браузере. Java-код остаётся на сервере: он проверяет действия и обращается к базе.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Официант нажимает «Новый заказ». Браузер отправляет данные серверу, а сервер сохраняет заказ в PostgreSQL.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p>В КР №1 человек работал через консоль Java; в КР №2 — через настольное окно JavaFX. В КР №3 появляется сервер и браузерный интерфейс.</p>
+<p><strong>Backend</strong> — сервер: принимает запросы, проверяет пользователя и правила, читает/изменяет PostgreSQL, возвращает результат. <strong>Frontend</strong> — то, что человек видит в браузере: формы, таблицы, фильтры, кнопки. Наш frontend отправляет HTTP-запросы через JavaScript fetch.</p>
+<div class="code-block"><div class="code-label"><span>text</span><button type="button" class="copy-code">Копировать</button></div><pre><code>Браузер → HTTP / JSON → Spring Security → REST Controller
+                                         ↓
+                                      Service
+                                         ↓
+                                  JPA Repository
+                                         ↓
+                                  Hibernate / JDBC
+                                         ↓
+                                    PostgreSQL</code></pre></div>
+<p>Это соответствует финальной схеме <strong>слайда 307</strong>: клиент → контроллер → сервис → репозиторий → PostgreSQL, с безопасностью, DTO и проверками вокруг этого пути.</p>
+<p>Тема сохраняется: основная сущность — заказ RestaurantOrder, связанный справочник — клиент Customer. Студенты и учебные группы остаются только в исходных примерах преподавателя.</p></div>
+    </section>
+<section id="chapter-2" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 02</div>
+      <h2>С чего начать подготовку</h2>
+      <p class="original-title">Какие слайды учить в первую очередь</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Сначала поймите путь одного запроса. Затем изучите контроллер, сервис, репозиторий и безопасность — в таком порядке.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Откройте OrderController → OrderService → OrderRepository. После этого посмотрите, как SecurityConfig ограничивает доступ.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table><thead><tr><th scope="col">Приоритет</th><th scope="col">Слайды</th><th scope="col">Что уметь объяснить</th><th scope="col">Где это у нас</th></tr></thead><tbody><tr><td>1</td><td>240–241, 244</td><td>IoC, DI, bean, запуск Spring Boot</td><td>RestaurantApplication, конструкторы сервисов</td></tr><tr><td>1</td><td>245, 248–251</td><td>Entity, Repository, ORM, транзакция</td><td>domain, repository, service</td></tr><tr><td>1</td><td>276, 283–284</td><td>HTTP-методы, коды, REST Controller</td><td>OrderController</td></tr><tr><td>1</td><td>288–290</td><td>DTO, @Valid, единая ошибка</td><td>OrderDtos, GlobalExceptionHandler</td></tr><tr><td>1</td><td>294–305</td><td>Вход, роли, JWT, access/refresh</td><td>security, AuthService</td></tr><tr><td>2</td><td>291–293</td><td>Фильтры, серверные страницы, сортировка, curl</td><td>filter, PageableFactory</td></tr><tr><td>2</td><td>306–307</td><td>Тестирование и общий путь запроса</td><td>src/test, архитектура проекта</td></tr><tr><td>Для понимания</td><td>252–258</td><td>Отличие серверной HTML-страницы от JSON API</td><td>У нас статический HTML + fetch, а не Thymeleaf</td></tr></tbody></table></div>
+<p>Изучать Android для защиты именно КР №3 не требуется. Важно понимать, что он сможет обращаться к тому же REST API в КР №4.</p></div>
+    </section>
+<section id="chapter-3" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 03</div>
+      <h2>Зачем нужен Spring Boot</h2>
+      <p class="original-title">Spring и Spring Boot</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Spring Boot запускает Java-приложение и настраивает инфраструктуру. Правила ресторана мы всё равно пишем сами.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>RestaurantApplication запускает сервер. OrderRules определяет допустимые статусы заказа.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 230–239.</strong> Spring — набор инструментов для корпоративного Java-приложения: управление объектами, доступ к данным, транзакции, web и тестирование.</p>
+<p>Spring Boot помогает быстро собрать запускаемое приложение с автоконфигурацией и встроенным web-сервером. В нашем проекте подключены starters: web, security, data-jpa, validation, actuator.</p>
+<p>Не нужно вручную писать сетевой HTTP-сервер или создавать каждую зависимость через new. Но бизнес-правила ресторана Spring за нас не выдумывает: их пишем в OrderService и OrderRules.</p>
+<h3>Точка входа — пример преподавателя</h3>
+<p><strong>Слайд 244, StudentManagerApplication:</strong></p>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="annotation">@SpringBootApplication</span>
+<span class="keyword">public</span> <span class="keyword">class</span> StudentManagerApplication {
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> main(String[] args) {
+        SpringApplication.run(StudentManagerApplication.<span class="keyword">class</span>, args);
+    }
+}</code></pre></div>
+<p><code>@SpringBootApplication</code> включает конфигурацию приложения, автоконфигурацию и сканирование компонентов. <code>run</code> создаёт контекст Spring и запускает приложение.</p>
+<p><strong>В нашем проекте:</strong> тот же механизм находится в <code>RestaurantApplication.java</code>. Дополнительно сканируется AppProperties; стандартный автоматически генерируемый пользователь Spring отключён, потому что у нас собственные учётные записи и вход.</p></div>
+    </section>
+<section id="chapter-4" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 04</div>
+      <h2>Кто создаёт объекты</h2>
+      <p class="original-title">IoC, DI и bean</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Spring создаёт нужные объекты и передаёт зависимости через конструктор. Поэтому контроллеру не приходится самому создавать сервис.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>OrderController получает OrderService, а сервис — репозиторий. Зависимость — это объект, который нужен другому объекту для работы.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 233, 240–241.</strong></p>
+<p><strong>IoC — Inversion of Control:</strong> создание и связывание объектов берёт на себя контейнер Spring. <strong>DI — Dependency Injection:</strong> нужные зависимости передаются объекту извне. <strong>Bean</strong> — объект, которым управляет Spring.</p>
+<h3>Пример преподавателя, слайд 240</h3>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="annotation">@Service</span>
+<span class="keyword">public</span> <span class="keyword">final</span> <span class="keyword">class</span> RequestService {
+    <span class="keyword">private</span> <span class="keyword">final</span> RequestRepository repository;
+    <span class="keyword">private</span> <span class="keyword">final</span> NotificationSender notificationSender;
+
+    <span class="keyword">public</span> RequestService(RequestRepository repository,
+                          NotificationSender notificationSender) {
+        this.repository = repository;
+        this.notificationSender = notificationSender;
+    }
+}</code></pre></div>
+<p>Построчно:</p>
+<ol><li><code>@Service</code> отмечает бизнес-компонент.</li><li>Поля final хранят зависимости.</li><li>Конструктор требует репозиторий и отправителя уведомлений.</li><li>Spring находит подходящие beans и передаёт их в конструктор.</li><li>Внутри сервиса не требуется <code>new RequestRepository()</code>.</li></ol>
+<p><strong>В нашем проекте:</strong> <code>CustomerService(CustomerRepository customers, AuditService audit, EntityManager em)</code> получает нужные объекты таким же способом. <code>OrderController</code> получает OrderService, BulkService и PageableFactory через конструктор.</p>
+<p>Это удобно для переиспользования и тестирования: вместо настоящего компонента в тесте можно передать заглушку.</p>
+<h3>Аннотации со слайда 241</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table><thead><tr><th scope="col">Аннотация</th><th scope="col">Значение</th></tr></thead><tbody><tr><td><code>@Component</code></td><td>Общий компонент Spring</td></tr><tr><td><code>@Service</code></td><td>Компонент бизнес-логики</td></tr><tr><td><code>@Repository</code></td><td>Компонент доступа к данным; Spring Data репозитории создаются по интерфейсам</td></tr><tr><td><code>@Controller</code></td><td>Обычно MVC-контроллер HTML-представлений</td></tr><tr><td><code>@RestController</code></td><td>Контроллер, возвращающий данные HTTP-ответа, например JSON</td></tr><tr><td><code>@Configuration</code></td><td>Класс настройки beans</td></tr><tr><td><code>@Bean</code></td><td>Метод, создающий конкретный управляемый объект</td></tr></tbody></table></div>
+<p>У нас <code>@Bean</code> создаёт BCryptPasswordEncoder и SecurityFilterChain. Директория <code>config</code> не просто хранит текстовые файлы — в ней есть Java-классы настройки Spring.</p></div>
+    </section>
+<section id="chapter-5" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 05</div>
+      <h2>Как Java работает с таблицами</h2>
+      <p class="original-title">Entity, JPA, Hibernate и Repository</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Entity — Java-объект, связанный с таблицей. Repository — интерфейс для чтения и записи. Hibernate переводит работу с объектами в SQL.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Объект RestaurantOrder связан с restaurant_orders. Вызов репозитория приводит к SQL-запросу в PostgreSQL.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 234–235, 245–248.</strong></p>
+<p><strong>JPA</strong> — спецификация отображения Java-объектов на реляционные данные. <strong>Hibernate</strong> — реализация JPA, используемая в нашем приложении. <strong>ORM</strong> — подход, связывающий объекты и таблицы. <strong>Spring Data JPA</strong> создаёт реализации типовых репозиториев и упрощает CRUD/запросы.</p>
+<p>Связь с JDBC сохраняется: Hibernate формирует SQL и выполняет его через JDBC-драйвер PostgreSQL. Нельзя говорить, что JPA «заменила PostgreSQL» или что база теперь не использует SQL.</p>
+<h3>Пример преподавателя, слайд 245</h3>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="annotation">@Entity</span>
+<span class="annotation">@Table</span>(name = <span class="str">&quot;service_request&quot;</span>)
+<span class="keyword">public</span> <span class="keyword">class</span> ServiceRequestEntity {
+    <span class="annotation">@Id</span>
+    <span class="annotation">@GeneratedValue</span>(strategy = GenerationType.IDENTITY)
+    <span class="keyword">private</span> Long id;
+
+    <span class="annotation">@Column</span>(nullable = false, length = 200)
+    <span class="keyword">private</span> String title;
+
+    <span class="annotation">@Enumerated</span>(EnumType.STRING)
+    <span class="annotation">@Column</span>(nullable = false)
+    <span class="keyword">private</span> RequestStatus status;
+
+    <span class="annotation">@Version</span>
+    <span class="keyword">private</span> <span class="keyword">long</span> version;
+}</code></pre></div>
+<ul><li><code>@Entity</code> объявляет JPA-сущность.</li><li><code>@Table</code> задаёт таблицу.</li><li><code>@Id</code> — идентификатор сущности.</li><li><code>@GeneratedValue</code> в этом лекционном примере задаёт генерацию числового ID.</li><li><code>@Column</code> задаёт параметры отображения столбца.</li><li><code>@Enumerated(EnumType.STRING)</code> сохраняет имя enum, например NEW.</li><li><code>@Version</code> включает контроль конкурентного изменения.</li></ul>
+<p><strong>В нашем проекте:</strong> RestaurantOrder соответствует <code>restaurant_orders</code>; Customer — <code>customers</code>. UUID <code>api_id</code> является JPA-идентификатором и после V4 первичным ключом БД. Старый целочисленный <code>id</code> сохранён как уникальный legacyId, чтобы не потерять данные и работу прежних клиентов.</p>
+<p>Связь заказа с клиентом описана <code>@ManyToOne</code> и <code>@JoinColumn</code>. Теги — <code>@ElementCollection</code> в <code>order_tag</code>. Даты и версия вынесены в абстрактный базовый RestaurantRecord. Пользователи и заметки используют общий AuditedVersionedEntity.</p>
+<h3>Репозиторий преподавателя, слайд 245</h3>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="keyword">public</span> <span class="keyword">interface</span> RequestRepository
+        <span class="keyword">extends</span> JpaRepository&lt;ServiceRequestEntity, Long&gt; {
+    Page&lt;ServiceRequestEntity&gt; findByStatus(
+            RequestStatus status, Pageable pageable);
+}</code></pre></div>
+<p>Первый параметр — тип Entity, второй — тип ID. Из JpaRepository получаем готовые методы <code>findById</code>, <code>findAll</code>, <code>save</code>, <code>delete</code>. Spring создаёт реализацию интерфейса.</p>
+<p><strong>В нашем проекте:</strong></p>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="keyword">public</span> <span class="keyword">interface</span> OrderRepository
+        <span class="keyword">extends</span> JpaRepository&lt;RestaurantOrder, UUID&gt;,
+                JpaSpecificationExecutor&lt;RestaurantOrder&gt; {
+    Optional&lt;RestaurantOrder&gt; findByExternalIdIgnoreCase(String externalId);
+}</code></pre></div>
+<p>Это фрагмент настоящего интерфейса. <code>findByExternalIdIgnoreCase</code> означает поиск по номеру без учёта регистра. JpaSpecificationExecutor нужен для комбинируемых фильтров через Criteria API.</p>
+<p>На слайде 248 преподаватель также показывает <code>@Query</code> с параметром <code>:keyword</code>. Важно именно связывание значения как параметра, а не подстановка пользовательского текста внутрь готовой строки JPQL.</p></div>
+    </section>
+<section id="chapter-6" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 06</div>
+      <h2>Где проверяются правила</h2>
+      <p class="original-title">Service и транзакции</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Сервис решает, разрешена ли операция. Транзакция объединяет связанные изменения: они фиксируются вместе либо откатываются.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Нельзя сразу перевести новый заказ в PAID. Это проверяет сервис, даже если запрос отправлен в обход интерфейса.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 249–251.</strong> Контроллер получает HTTP-запрос, а сервис отвечает за смысл операции: можно ли менять заказ, допустим ли статус, активен ли клиент.</p>
+<h3>Пример преподавателя, слайд 249</h3>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="annotation">@Transactional</span>
+<span class="keyword">public</span> ServiceRequestEntity changeStatus(<span class="keyword">long</span> id,
+                                        RequestStatus newStatus) {
+    ServiceRequestEntity request = repository.findById(id)
+        .orElseThrow(() -&gt; <span class="keyword">new</span> RequestNotFoundException(id));
+    request.changeStatus(newStatus);
+    <span class="keyword">return</span> request;
+}</code></pre></div>
+<p>Spring открывает транзакцию. Entity загружается в persistence context. Изменения управляемого объекта обнаруживаются Hibernate — <strong>dirty checking</strong> — и сохраняются при flush/commit. Поэтому отсутствие отдельного save в таком сценарии не обязательно означает отсутствие записи в БД.</p>
+<p>При откате изменения этой транзакции не фиксируются. Транзакция должна охватывать целую бизнес-операцию.</p>
+<p><strong>В нашем проекте:</strong> OrderService проверяет version, состояние архива, изменение состава и переход статуса. Затем обновляет Entity и делает <code>orders.flush()</code>, чтобы в ответ попали уже актуальные version/даты и чтобы ошибки ограничений возникли до возврата DTO.</p>
+<p>Массовая операция выполняет каждый UUID в отдельной транзакции REQUIRES_NEW. Поэтому одна ошибка не отменяет успешные изменения остальных заказов. Метод вызывается через другой Spring-компонент BulkService, а не обычным внутренним вызовом к самому себе.</p>
+<p>В CSV-предпросмотре ожидаемые ошибки строки не должны помечать всю внешнюю транзакцию на откат. В checkImport для них задан noRollbackFor; регрессионный тест проверяет смешанный файл с одной хорошей и одной плохой строкой.</p>
+<p><strong>Коротко для ответа:</strong> «Service содержит бизнес-правила, а @Transactional задаёт границу фиксации и отката связанных действий».</p></div>
+    </section>
+<section id="chapter-7" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 07</div>
+      <h2>Как браузер разговаривает с сервером</h2>
+      <p class="original-title">HTTP, REST и JSON</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>HTTP — правила обмена запросами и ответами. REST организует API вокруг ресурсов. JSON — текстовый формат данных.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>GET /api/orders читает заказы, POST /api/orders создаёт заказ. В JSON передаются поля заказа.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 274–283.</strong> REST — архитектурный стиль взаимодействия с ресурсами через единообразный интерфейс. HTTP задаёт методы, URL, заголовки, статусы и тело запроса/ответа. JSON — формат представления данных.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table><thead><tr><th scope="col">Метод</th><th scope="col">Смысл в лекции</th><th scope="col">Пример ресторана</th></tr></thead><tbody><tr><td>GET</td><td>Чтение</td><td>GET /api/orders</td></tr><tr><td>POST</td><td>Создание ресурса или отдельная операция</td><td>POST /api/orders</td></tr><tr><td>PUT</td><td>Полное обновление редактируемой модели</td><td>PUT /api/orders/{id}</td></tr><tr><td>PATCH</td><td>Частичное изменение</td><td>В нашем API отдельно не нужен</td></tr><tr><td>DELETE</td><td>Удаление представленного активного ресурса</td><td>У нас переводит заказ в архив</td></tr></tbody></table></div>
+<p>Значение DELETE в собственной работе уточнено заданием: обычное удаление — архивирование, физическое вынесено в отдельный административный маршрут.</p>
+<p><strong>Stateless</strong> не означает, что у приложения нет базы или что refresh-сессии запрещены. Обычный запрос к REST API содержит свой access Bearer token; сервер не требует предыдущего HTTP-запроса для понимания тела операции. При этом пользователи, бизнес-данные и механизм отзыва refresh хранятся на сервере.</p>
+<h3>HTTP-статусы со слайда 283 и из задания</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table><thead><tr><th scope="col">Статус</th><th scope="col">Пример</th></tr></thead><tbody><tr><td>200</td><td>Получен список либо результат изменения</td></tr><tr><td>201</td><td>Создан заказ/клиент/заметка/пользователь</td></tr><tr><td>204</td><td>Успешный ответ без тела, например удаление заметки</td></tr><tr><td>400</td><td>Неверный стол, сумма, формат запроса</td></tr><tr><td>401</td><td>Нет действительной аутентификации</td></tr><tr><td>403</td><td>Не хватает роли либо требуется заменить временный пароль</td></tr><tr><td>404</td><td>UUID записи отсутствует</td></tr><tr><td>409</td><td>Номер/телефон занят либо версия устарела</td></tr></tbody></table></div>
+<p>Разницу 401/403 нужно понимать: «не вошёл» и «вошёл, но операция запрещена» — разные ситуации.</p></div>
+    </section>
+<section id="chapter-8" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 08</div>
+      <h2>Куда приходит запрос</h2>
+      <p class="original-title">REST Controller</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Контроллер связывает URL с Java-методом, принимает данные и вызывает сервис. Ответ возвращается в формате JSON.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Метод get в OrderController принимает UUID из URL и вызывает orders.get(id).</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 284–287.</strong></p>
+<h3>Пример преподавателя, слайд 284</h3>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="annotation">@RestController</span>
+<span class="annotation">@RequestMapping</span>(<span class="str">&quot;/api/v1/requests&quot;</span>)
+<span class="keyword">public</span> <span class="keyword">final</span> <span class="keyword">class</span> RestRequestController {
+    <span class="keyword">private</span> <span class="keyword">final</span> RequestService service;
+
+    <span class="annotation">@GetMapping</span>(<span class="str">&quot;/{id}&quot;</span>)
+    <span class="keyword">public</span> RequestResponse findById(<span class="annotation">@PathVariable</span> <span class="keyword">long</span> id) {
+        <span class="keyword">return</span> RequestMapper.toResponse(service.findById(id));
+    }
+
+    <span class="annotation">@PostMapping</span>
+    <span class="annotation">@ResponseStatus</span>(HttpStatus.CREATED)
+    <span class="keyword">public</span> RequestResponse create(
+            <span class="annotation">@Valid</span> <span class="annotation">@RequestBody</span> CreateRequest request) {
+        <span class="keyword">return</span> RequestMapper.toResponse(service.create(request));
+    }
+}</code></pre></div>
+<p>Показан фрагмент слайда; инициализация зависимости находится в полном окружении примера. В рабочем классе зависимость должна быть передана конструктором.</p>
+<p><code>@RequestMapping</code> задаёт общий путь. <code>@GetMapping</code>/<code>@PostMapping</code> — метод и дополнительный путь. <code>@PathVariable</code> читает значение из URL. <code>@RequestBody</code> преобразует JSON в DTO. <code>@Valid</code> запускает проверку ограничений DTO. <code>@RestController</code> приводит к сериализации возвращённого объекта в тело HTTP-ответа.</p>
+<p><strong>Настоящий фрагмент нашего OrderController:</strong></p>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="annotation">@GetMapping</span>(<span class="str">&quot;/{id}&quot;</span>)
+<span class="keyword">public</span> OrderResponse get(<span class="annotation">@PathVariable</span> UUID id) {
+    <span class="keyword">return</span> orders.get(id);
+}</code></pre></div>
+<p>Контроллер не составляет SQL и не проверяет вручную все правила статусов. Он делегирует это сервису.</p></div>
+    </section>
+<section id="chapter-9" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 09</div>
+      <h2>Что передаём через API</h2>
+      <p class="original-title">DTO и Bean Validation</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>DTO — набор полей для запроса или ответа. Валидация проверяет их формат и диапазон до выполнения бизнес-операции.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>В OrderRequest нельзя передать стол 99. В ответе OrderResponse есть данные для экрана, а служебные поля пользователей не выдаются.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 257, 288–289.</strong> DTO — отдельная модель обмена через API. Entity описывает хранение, DTO — договор с клиентом.</p>
+<h3>Пример преподавателя, слайд 288</h3>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="keyword">public</span> <span class="keyword">record</span> CreateRequest(
+        <span class="annotation">@NotBlank</span> <span class="annotation">@Size</span>(max = 200) String title,
+        <span class="annotation">@NotNull</span> Priority priority,
+        Long assigneeId) { }</code></pre></div>
+<p>Record создаёт компактный тип данных с конструктором и методами доступа. Аннотации задают правила, но проверка должна быть вызвана через @Valid либо Validator.</p>
+<p><strong>В нашем проекте:</strong> OrderRequest содержит внешний номер, UUID клиента, стол, состав, сумму, статус, VIP, теги и version. @Min/@Max ограничивают стол, @DecimalMin/@DecimalMax/@Digits — деньги, @NotBlank/@Size — текст. У CustomerRequest есть проверка формата <code>+7</code> и ещё 10 цифр.</p>
+<p>OrderResponse дополнительно содержит имя/телефон клиента, рассчитанный приоритет, дату, архивный признак. Хеши паролей и JPA-прокси наружу не возвращаются.</p>
+<p><strong>Важное различие внутри лекции:</strong> упрощённые примеры 285–287 местами возвращают Student Entity напрямую. Слайд 288 объясняет выделение DTO, а задание КР №3 прямо запрещает возвращать Entity. В нашей работе применяется именно DTO-подход.</p></div>
+    </section>
+<section id="chapter-10" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 10</div>
+      <h2>Как сообщить об ошибке</h2>
+      <p class="original-title">Единая обработка ошибок</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Ошибки переводятся в единый JSON с понятным HTTP-статусом. Клиент может одинаково обработать ошибку из любого раздела.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Несуществующий заказ — 404. Устаревшая версия при редактировании — 409. Неверная сумма — 400.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 287, 290.</strong></p>
+<h3>Пример преподавателя, слайд 290</h3>
+<div class="code-block"><div class="code-label"><span>java</span><button type="button" class="copy-code">Копировать</button></div><pre><code><span class="annotation">@RestControllerAdvice</span>
+<span class="keyword">public</span> <span class="keyword">class</span> ApiExceptionHandler {
+    <span class="annotation">@ExceptionHandler</span>(RequestNotFoundException.<span class="keyword">class</span>)
+    ResponseEntity&lt;ProblemDetail&gt; notFound(
+            RequestNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatus(404);
+        problem.setTitle(<span class="str">&quot;Заявка не найдена&quot;</span>);
+        problem.setDetail(ex.getMessage());
+        <span class="keyword">return</span> ResponseEntity.status(404).body(problem);
+    }
+}</code></pre></div>
+<p><code>@RestControllerAdvice</code> централизует обработку исключений. <code>@ExceptionHandler</code> указывает тип ошибки. Вместо случайных текстов и stack trace клиент получает предсказуемую структуру.</p>
+<p><strong>У нас:</strong> GlobalExceptionHandler возвращает ApiError с timestamp, status, code, message, path, correlationId и validationErrors. Для Bean Validation возвращаются конкретные поля. Технический stack trace остаётся в журнале сервера.</p>
+<p>Это не точная копия формата ProblemDetail со слайда, а единый собственный формат, допустимый по заданию и удобный для web/Android.</p></div>
+    </section>
+<section id="chapter-11" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 11</div>
+      <h2>Как читать список частями</h2>
+      <p class="original-title">Пагинация, фильтрация и сортировка</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Сервер применяет фильтры, сортировку и отдаёт только нужную страницу. Он не пересылает все записи в браузер заранее.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>page=0&amp;size=20 — первая страница до 20 заказов. sort=total,desc — сначала самые дорогие.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайд 291. Пример преподавателя:</strong></p>
+<div class="code-block"><div class="code-label"><span>http</span><button type="button" class="copy-code">Копировать</button></div><pre><code>GET /api/v1/requests?status=IN_PROGRESS&amp;priority=HIGH&amp;assigneeId=42&amp;page=0&amp;size=20&amp;sort=createdAt,desc</code></pre></div>
+<p><code>page=0</code> — первая страница; <code>size=20</code> — до 20 записей в ответе; sort задаёт поле и направление.</p>
+<p><strong>У нас:</strong></p>
+<div class="code-block"><div class="code-label"><span>http</span><button type="button" class="copy-code">Копировать</button></div><pre><code>GET /api/orders?status=COOKING&amp;vip=true&amp;priority=HIGH&amp;page=0&amp;size=20&amp;sort=total,desc</code></pre></div>
+<p>Пагинация выполняется на сервере, а не скрывает часть уже скачанных строк JavaScript. PageResponse содержит content, page, size, totalElements, totalPages, first, last.</p>
+<p>PageableFactory разрешает только заранее известные поля сортировки и size 1–100. OrderSpecifications строит условия Criteria API. Значения поиска связываются как параметры, а <code>%</code> и <code>_</code> свободного поиска экранируются для буквального поиска.</p>
+<p>Нельзя собирать SQL/JPQL конкатенацией пользовательской строки. Составление URL или LIKE-шаблона для параметра не равно подстановке кода SQL.</p></div>
+    </section>
+<section id="chapter-12" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 12</div>
+      <h2>Кто вы и что вам можно</h2>
+      <p class="original-title">Аутентификация, авторизация и роли</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Аутентификация устанавливает пользователя. Авторизация проверяет его права на конкретное действие.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>VIEWER читает заказы. EDITOR редактирует. ADMIN также управляет пользователями и справочником клиентов.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 294–301.</strong></p>
+<p><strong>Аутентификация</strong> отвечает на вопрос «кто вы?»: сервер проверил реквизиты и установил пользователя. <strong>Авторизация</strong> — «что вам разрешено?»: может ли этот пользователь менять заказ или смотреть аудит.</p>
+<p>Путь со слайда 294: Login → Token/Session → Filter Chain → Method Security → Controller.</p>
+<p>В нашем проекте:</p>
+<ul><li>AuthService проверяет пароль через BCryptPasswordEncoder.matches.</li><li>JwtService создаёт подписанный короткоживущий access JWT.</li><li>JwtAuthenticationFilter проверяет токен и загружает актуального пользователя.</li><li>SecurityConfig проверяет URL/HTTP-метод до чтения бизнес-операции.</li><li>@PreAuthorize защищает методы контроллеров.</li><li>NoteService дополнительно проверяет автора заметки.</li></ul>
+<p>Роли: VIEWER читает; EDITOR меняет заказы/заметки и импортирует; ADMIN управляет клиентами, пользователями, аудитом и разрешённым физическим удалением.</p>
+<p>Отключённый пользователь не проходит фильтр. После пяти неверных попыток известная учётная запись временно блокируется. При смене/сбросе пароля увеличивается authVersion: старый JWT больше не принимается.</p></div>
+    </section>
+<section id="chapter-13" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 13</div>
+      <h2>Зачем два токена</h2>
+      <p class="original-title">JWT, access и refresh</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Access используется в обычных запросах и быстро истекает. Refresh позволяет получить новый access без повторного ввода пароля.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Браузер отправляет Authorization: Bearer с access. Refresh связан с серверной сессией; при обновлении он заменяется новым.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайды 298–305.</strong> JWT обычно состоит из трёх частей:</p>
+<div class="code-block"><div class="code-label"><span>text</span><button type="button" class="copy-code">Копировать</button></div><pre><code>header.payload.signature</code></pre></div>
+<p>Header описывает алгоритм, payload — утверждения о пользователе и сроке действия, signature позволяет проверить подлинность и целостность.</p>
+<p>Обычный подписанный JWT <strong>не шифрует</strong> payload. Не нужно помещать туда пароль. Клиент не может сам изменить роль в payload и получить права: подпись станет недействительной.</p>
+<p>В запросах токен передаётся:</p>
+<div class="code-block"><div class="code-label"><span>http</span><button type="button" class="copy-code">Копировать</button></div><pre><code>Authorization: Bearer &lt;accessToken&gt;</code></pre></div>
+<p>Это тот же способ, который преподаватель показывает на слайде 305.</p>
+<h3>Слайды 302–303: зачем два токена</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table><thead><tr><th scope="col">Токен</th><th scope="col">Назначение в нашем проекте</th></tr></thead><tbody><tr><td>Access JWT</td><td>Обычные запросы; срок 15 минут</td></tr><tr><td>Refresh</td><td>Получение нового access; срок до 14 дней, серверная сессия</td></tr></tbody></table></div>
+<p>Наш refresh — случайная непрозрачная строка, а не второй access JWT. В БД хранится только SHA-256-хеш. При обновлении старый refresh отзывается и выдаётся новый. Повторное использование заменённого токена отзывает активные refresh-сессии пользователя. Logout отзывает предъявленную refresh-сессию.</p>
+<p>В web-клиенте access хранится в памяти JavaScript, refresh — в HttpOnly SameSite=Strict cookie. Для localhost без HTTPS COOKIE_SECURE=false; при HTTPS его требуется включить. Для Android clientType=NATIVE получает refresh в JSON и должен хранить его безопасно на устройстве.</p>
+<p>Redis в лекции упоминается как возможное серверное хранилище. У нас он не требуется: refresh-сессии находятся в PostgreSQL. Это соответствует заданию.</p></div>
+    </section>
+<section id="chapter-14" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 14</div>
+      <h2>Что требует само задание</h2>
+      <p class="original-title">Что добавлено по требованиям КР №3, а не взято из отдельного примера лекции</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Не все технологии КР №3 разобраны в отдельном примере лекции. Часть пришла из задания и проекта Student Hub.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Flyway меняет схему БД, Docker запускает сервер и PostgreSQL, Swagger показывает API, BCrypt хеширует пароль.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p>В данном PDF не найдены отдельные примеры <strong>Flyway, Docker, Swagger и BCrypt</strong>. Не следует приписывать их несуществующим слайдам. Они прямо требуются текстом контрольной и показаны в серверном Student Hub из архива.</p>
+<p><strong>Flyway</strong> выполняет SQL-файлы по версиям и хранит историю с контрольными суммами. У нас V1 — схема КР1, V2 — новые поля и таблицы, V3 — совместимость прежнего SQL, V4 — UUID-первичные ключи с сохранением старых ID.</p>
+<p><strong>Hibernate validate</strong> проверяет соответствие Entity таблицам; сам не создаёт и не изменяет рабочую схему.</p>
+<p><strong>Docker Compose</strong> запускает два сервиса: PostgreSQL и Java backend. Frontend находится внутри ресурсов backend и выдаётся тем же сервером. PostgreSQL хранит данные в volume, который остаётся после обычного down.</p>
+<p><strong>Swagger/OpenAPI</strong> документирует HTTP API и позволяет выполнять пробные запросы. Вход на страницу документации разрешён администратору.</p>
+<p><strong>BCrypt</strong> хеширует пароли. Хеширование пароля не равно кодированию JWT в Base64; у этих механизмов разные задачи.</p>
+<p><strong>Двухэтапный CSV, аудит, заметки и массовые действия</strong> — прикладные сценарии из требований задания. Они строятся на разобранных в лекции сервисах, транзакциях, DTO, коллекциях и безопасности.</p>
+<h3>Не копировать настройки слайда 243 без проверки задания</h3>
+<p>В учебном слайде есть <code>ddl-auto=update</code> и <code>server.error.include-message=always</code>. Для собственной КР №3 требования строже: <strong>Flyway + ddl-auto=validate</strong>, ошибки без stack trace. Именно так настроен наш сервер.</p>
+<p>В примере строки JDBC на слайде также виден пробел перед 5432; в рабочем URL пробела быть не должно.</p></div>
+    </section>
+<section id="chapter-15" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 15</div>
+      <h2>Что делает frontend</h2>
+      <p class="original-title">Как frontend работает с backend</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>HTML задаёт элементы страницы, CSS оформляет их, JavaScript отправляет запросы и показывает результат.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Форма собирает поля → fetch отправляет POST → сервер возвращает JSON → список заказов обновляется.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p>Раздел MVC на слайдах 252–273 показывает вариант, в котором Controller возвращает имя HTML-шаблона и данные Model, а Thymeleaf строит страницу на сервере.</p>
+<p>В нашей работе выбран другой разрешённый вариант: статический HTML/CSS/JavaScript. REST Controller возвращает JSON. JavaScript получает его через fetch и обновляет DOM.</p>
+<p>Последовательность создания заказа:</p>
+<ol><li>Человек заполняет форму.</li><li>app.js собирает OrderRequest и отправляет POST /api/orders.</li><li>Фильтры безопасности проверяют токен и роль.</li><li>Bean Validation проверяет входные поля.</li><li>OrderService проверяет бизнес-правила и клиента.</li><li>Hibernate выполняет INSERT через JDBC.</li><li>PostgreSQL назначает старый integer ID, сохраняет UUID и проверяет ограничения.</li><li>Сервис формирует OrderResponse, контроллер возвращает 201.</li><li>JavaScript повторно загружает список и показывает результат.</li></ol>
+<p>В браузере нет подключения JDBC и пароля PostgreSQL. База доступна серверу; браузер работает только с HTTP API.</p></div>
+    </section>
+<section id="chapter-16" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 16</div>
+      <h2>Что доказывают тесты</h2>
+      <p class="original-title">Что проверять тестами</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Разные тесты проверяют разные риски. Проверка Java-правила не заменяет проверку настоящей PostgreSQL и миграций.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>OrderRulesTest проверяет правила, FilterTest — поиск. Перенос старой базы дополнительно проверялся на PostgreSQL.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Слайд 306:</strong> unit, slice и integration.</p>
+<ul><li>Unit: вычисляемый приоритет, переходы статусов, нормализация тегов, политика пароля, whitelist сортировки.</li><li>Slice: FilterTest с @DataJpaTest проверяет JPA-поиск на H2.</li><li>Context: @SpringBootTest проверяет запуск компонентов вместе.</li><li>Regression: CsvPreviewTest защищает от отката всего предпросмотра из-за плохой строки.</li><li>HTTP/PostgreSQL: отдельно проверены реальные роли, version, архив, CSV, refresh и миграция существующей базы.</li></ul>
+<p>H2 полезна для быстрых тестов, но не доказывает, что PostgreSQL-миграции правильны. Поэтому перенос старой базы и SQL-триггеры проверяются на PostgreSQL 17.</p></div>
+    </section>
+<section id="chapter-17" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 17</div>
+      <h2>Как отвечать преподавателю</h2>
+      <p class="original-title">Что отвечать на защите</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Стройте ответ в три шага: что это, зачем нужно, где используется в нашем проекте.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>«DTO — модель обмена через API. Она отделяет ответ от таблиц. У нас это OrderRequest и OrderResponse».</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p><strong>Где бизнес-логика?</strong> В service, прежде всего OrderService/OrderRules. Controller не должен самостоятельно составлять SQL.</p>
+<p><strong>Где база создаётся?</strong> Миграциями Flyway; Hibernate настроен на validate.</p>
+<p><strong>Почему не возвращаете Entity?</strong> Чтобы не связывать API с ORM, не раскрывать служебные поля и не сериализовать ленивые отношения случайно.</p>
+<p><strong>Почему есть старый integer ID и UUID?</strong> Работа продолжает КР1. Старые значения сохраняют совместимость, UUID используется новым API и является первичным ключом после миграции V4.</p>
+<p><strong>Что делает @Version?</strong> Обнаруживает конкурентное изменение. Клиент передаёт известную версию, сервер сверяет её; Hibernate также проверяет версию при UPDATE. Конфликт — 409.</p>
+<p><strong>Почему JWT не хранит пароль?</strong> Payload читаем. Подпись защищает целостность, а пароль проверяется при входе через BCrypt.</p>
+<p><strong>Что происходит при logout?</strong> Сервер отзывает refresh-сессию, браузер очищает cookie и access в памяти. Уже выданный access JWT обычно живёт до истечения срока; отдельная смена/сброс пароля меняет authVersion и прекращает его действие раньше.</p>
+<p><strong>Почему нужны DTO и @Valid, если БД тоже проверяет?</strong> DTO даёт раннюю понятную ошибку, Service проверяет правила, ограничения PostgreSQL защищают целостность независимо от клиента.</p>
+<p><strong>Почему успешная массовая операция не откатывается из-за другого UUID?</strong> Для каждого UUID отдельная транзакция через Spring proxy.</p>
+<p><strong>Зачем версия в CSV?</strong> Чтобы обновление по номеру не затёрло изменения, сделанные после экспорта/предпросмотра.</p>
+<p><strong>Какие темы лекции являются основой работы?</strong> IoC/DI, JPA и Repository, Service и транзакции, HTTP/REST Controller, DTO/валидация, Filter Chain/роли/JWT, пагинация и тестирование.</p></div>
+    </section>
+<section id="chapter-18" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 18</div>
+      <h2>Как начать показ работы</h2>
+      <p class="original-title">Короткое вступление для защиты</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Сначала назовите тему и архитектуру. Затем покажите одну операцию от формы до базы.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Создайте заказ, покажите его в списке, затем откройте контроллер, сервис и репозиторий.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><p>«В третьей работе я перенёс ресторан на Spring Boot и REST API. PostgreSQL и данные первой работы сохранены через миграции Flyway. Контроллеры принимают DTO, сервисы проверяют бизнес-правила, JPA-репозитории работают с БД. Браузер отправляет JSON через fetch. Доступ защищён ролями, BCrypt и access/refresh-токенами. Для редактирования проверяется version; обычное удаление заменено архивом. Этот же API можно использовать в Android-приложении следующей работы».</p></div>
+    </section>
+<section id="chapter-19" class="chapter" data-chapter>
+      <div class="chapter-number">РАЗДЕЛ 19</div>
+      <h2>Как найти нужный код</h2>
+      <p class="original-title">Какие файлы открыть для лайвкодинга</p>
+      <div class="key-idea"><span class="label">ПРОСТЫМИ СЛОВАМИ</span><p>Не нужно помнить весь проект наизусть. Нужно знать, в какой слой идти за конкретной задачей.</p></div>
+      <div class="restaurant-example"><span class="label">НА ПРИМЕРЕ РЕСТОРАНА</span><p>Просят GET — OrderController. Правило — OrderService. Таблицу — RestaurantOrder. Безопасность — SecurityConfig.</p></div>
+      <div class="lecture-detail"><span class="detail-heading">Разбор, лекционные примеры и связь с кодом</span><div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table><thead><tr><th scope="col">Если просят показать</th><th scope="col">Откройте</th></tr></thead><tbody><tr><td>Точку входа и bean</td><td>RestaurantApplication, CustomerService</td></tr><tr><td>Entity и связь</td><td>domain/RestaurantOrder, domain/Customer</td></tr><tr><td>Абстрактный класс</td><td>domain/RestaurantRecord, domain/AuditedVersionedEntity</td></tr><tr><td>Repository</td><td>repository/OrderRepository</td></tr><tr><td>GET/POST/PUT</td><td>controller/OrderController</td></tr><tr><td>DTO и валидацию</td><td>dto/OrderDtos</td></tr><tr><td>Транзакцию и dirty checking</td><td>service/OrderService.update</td></tr><tr><td>Поиск</td><td>filter/OrderSpecifications</td></tr><tr><td>Страницы и безопасную сортировку</td><td>web/PageableFactory</td></tr><tr><td>Роли и фильтры</td><td>config/SecurityConfig, security/JwtAuthenticationFilter</td></tr><tr><td>JWT и refresh</td><td>security/JwtService, service/AuthService</td></tr><tr><td>Ошибку 404/409</td><td>error/GlobalExceptionHandler</td></tr><tr><td>Версии схемы</td><td>resources/db/migration/V1–V4</td></tr><tr><td>Запрос из браузера</td><td>resources/static/app.js, функция api</td></tr></tbody></table></div>
+<p>Все Java-пути начинаются с <code>backend/src/main/java/ru/mirea/restaurant/</code>.</p></div>
+    </section>
+  <footer class="footer">КР №3 · Информационная система «Ресторан»<br>Исходный конспект сохранён в 02_LECTURE_KR3.md. Эта HTML-версия содержит весь его разбор и дополнительные вводные объяснения.<br>Чтобы сохранить PDF: нажмите «Печать / PDF» и выберите «Сохранить как PDF» в браузере.</footer>
+</div></main><div id="toast" class="toast" role="status" hidden></div><script>
+const chapters = [...document.querySelectorAll('[data-chapter]')];
+const search = document.querySelector('#search');
+const links = [...document.querySelectorAll('.contents a')];
+const status = document.querySelector('#searchStatus');
+const sidebar = document.querySelector('.sidebar');
+const menu = document.querySelector('.menu-toggle');
+function showAll() { chapters.forEach(c => c.hidden = false); links.forEach(a => a.hidden = false); }
+search.addEventListener('input', () => {
+  const query = search.value.trim().toLocaleLowerCase('ru');
+  let count = 0;
+  chapters.forEach((c,i) => { const found = !query || c.textContent.toLocaleLowerCase('ru').includes(query); c.hidden = !found; links[i].hidden = !found; if(found) count++; });
+  document.querySelector('#empty').hidden = count !== 0;
+  status.textContent = query ? `Найдено разделов: ${count} из ${chapters.length}` : '';
+});
+menu.addEventListener('click', () => { const open = sidebar.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
+links.forEach(a => a.addEventListener('click', () => { sidebar.classList.remove('open'); menu.setAttribute('aria-expanded','false'); }));
+document.querySelector('#print').addEventListener('click', () => window.print());
+let fontSize = 17;
+document.querySelector('#fontDown').addEventListener('click', () => { fontSize = Math.max(15,fontSize-1); document.documentElement.style.setProperty('--read-size',fontSize+'px'); });
+document.querySelector('#fontUp').addEventListener('click', () => { fontSize = Math.min(22,fontSize+1); document.documentElement.style.setProperty('--read-size',fontSize+'px'); });
+let toastTimer;
+function toast(message) { const t = document.querySelector('#toast'); t.textContent = message; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.hidden=true,2400); }
+document.querySelectorAll('.copy-code').forEach(button => button.addEventListener('click', async () => {
+  const code = button.closest('.code-block').querySelector('pre code');
+  try { await navigator.clipboard.writeText(code.textContent); toast('Код скопирован'); }
+  catch { const selection = window.getSelection(); selection.removeAllRanges(); const range = document.createRange(); range.selectNodeContents(code); selection.addRange(range); toast('Код выделен. Нажмите Ctrl+C или ⌘C.'); }
+}));
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => { for (const entry of entries) if(entry.isIntersecting) { links.forEach(a=>a.classList.toggle('current',a.hash === '#'+entry.target.id)); } }, {rootMargin:'-10% 0px -65% 0px'});
+  chapters.forEach(c=>observer.observe(c));
+}
+</script></body></html>

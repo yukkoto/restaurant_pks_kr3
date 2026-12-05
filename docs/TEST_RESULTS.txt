@@ -1,0 +1,48 @@
+Проверка КР №3 — 05.11.2026
+Java 21 / Spring Boot 3.5.5 / PostgreSQL 17
+
+JUnit: Tests run: 9, Failures: 0, Errors: 0, Skipped: 0; BUILD SUCCESS.
+
+Реальные HTTP-проверки:
+
+api-run.log
+PASS Health, frontend assets, CSP and unauthenticated API 401
+PASS Admin login, HttpOnly web refresh cookie and protected Swagger/OpenAPI
+PASS KR1 clients and orders are preserved and available through UUID API
+PASS Mandatory temporary password replacement; old JWT invalidated; three roles enforced
+PASS Customer CRUD, validation, unique phone and optimistic version
+PASS Order CRUD, money/table/status validation, unique code, UUID and version conflicts
+PASS Combined server filters, literal wildcard search, SQL injection text, sorting and pagination limits
+PASS Notes CRUD, author rights, pin, timestamps and note version conflicts
+PASS KR1 status lifecycle, protected composition, archive, restore and recalculated priority
+PASS Bulk operations commit successes independently and return per-UUID failures
+PASS Permanent deletion requires administrator, archive, setting and explicit confirmation
+
+api-remaining-results.txt
+PASS CSV preview mixed valid/invalid rows returns correct counts, no writes before apply, and single-use apply
+PASS Filtered UTF-8 CSV export, formula escaping, update by external code and stale-version rejection
+PASS Changes made after CSV preview are protected by optimistic version at apply
+PASS Analytics, audit search and administrative pagination
+PASS Audit includes authenticated actor and HTTP correlation ID
+PASS Refresh rotation, replay revocation persists after 401, and logout revokes refresh session
+
+legacy-results.txt
+PASS Nonempty KR1 database migrated with baseline 0 and Flyway V1–V4.
+PASS All 5 clients, 10 orders, integer IDs, links, amounts, statuses and creation dates unchanged.
+PASS UUIDs and UUID relationships populated for all old records.
+PASS Hibernate ddl-auto=validate and PostgreSQL health UP.
+PASS Old-style INSERT/UPDATE maintains UUID relationship, computed priority and version.
+PASS No user accounts created in migration-only test.
+
+Браузер: вход существующей тестовой учётной записью, поиск, форма, создание заказа, аналитика.
+Миграция проверена в отдельной копии БД; пользовательская рабочая БД не изменялась.
+Windows: отдельный запуск не выполнялся.
+Секреты, рабочие журналы и тестовые данные пользователей в архив не включены.
+
+Обновление оформления и конспекта — 05.11.2026:
+HTML-конспект: 19 разделов; 15 блоков кода совпадают с исходным Markdown; все якоря оглавления корректны.
+В браузере проверены поиск JWT и отсутствие результатов по неизвестному термину.
+Проверена синтаксическая корректность JavaScript конспекта и приложения (node --check).
+Контраст: белый текст на основной кнопке 6.17:1; текст в шапке 10.66:1; вторичный текст на фоне 4.51:1.
+Backend собран и запущен в Docker после изменения CSS; бизнес-код не менялся.
+Браузер после обновления: вход существующим пользователем, фильтр KR1-, таблица заказов, выход. Снимки: orders-blue.png, login-blue.png, lecture-guide.png, lecture-code.png.

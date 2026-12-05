@@ -1,0 +1,43 @@
+name: restaurant-kr3
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Run setup first}
+      POSTGRES_USER: ${POSTGRES_USER:?Run setup first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run setup first}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55434}:5432"
+    volumes:
+      - restaurant-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    image: maven:3.9.11-eclipse-temurin-21
+    working_dir: /workspace
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    volumes:
+      - ./backend:/workspace:ro
+      - backend-target:/workspace/target
+      - maven-cache:/root/.m2
+    command: ["/bin/bash", "-ec", "mvn -B -ntp -DskipTests package && exec java -jar target/restaurant-backend-1.0.0.jar"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      start_period: 120s
+      interval: 10s
+      timeout: 5s
+      retries: 60
+volumes:
+  restaurant-data:
+  backend-target:
+  maven-cache:

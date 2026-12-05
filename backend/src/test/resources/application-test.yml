@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:restaurant;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+app:
+  jwt:
+    secret-base64: dGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQ=
+    issuer: restaurant-test
+    access-minutes: 15
+    refresh-days: 1
+  bootstrap:
+    email:
+    password:
+  demo-data: false
